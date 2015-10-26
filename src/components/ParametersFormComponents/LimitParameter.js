@@ -1,25 +1,34 @@
 import React from 'react';
-import {EndpointsStore} from '../../stores/EndpointsStore';
+import {ExplorerStore} from '../../stores/ExplorerStore';
 
 export let LimitParameter = React.createClass({
   getInitialState: function() {
-    return {value: ''};
+    return {value: '', error: null};
   },
   onChange: function(event) {
-    this.setState({value: event.target.value});
-    EndpointsStore.setParam(this.props.param, event.target.value);
+    let value = event.target.value;
+    let error;
+    if (value < 0 || value > 200) {
+      error = 'Limit is invalid.';
+      this.setState({value, error});
+      return;
+    }
+
+    this.setState({value, error});
+    ExplorerStore.setParam(this.props.param, value);
   },
   render: function() {
     var value = this.state.value;
+    let error = this.state.error;
     return <div className="optionsTable__pair">
         <div className="optionsTable__pair__title">
           Limit
         </div>
         <div className="optionsTable__pair__content">
-          <input type="text" name="limit" value={value} onChange={this.onChange} />
-          <p className="optionsTable__pair__content__alert">
-            Limit must be a positive number
-          </p>
+          <input type="text" value={value} onChange={this.onChange}/>
+          {error ? <p className="optionsTable__pair__content__alert">
+            {error}
+          </p> : ''}
         </div>
       </div>
   }

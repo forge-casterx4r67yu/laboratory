@@ -11,6 +11,15 @@ import AssetPicker from "../FormComponents/AssetPicker.js";
 export default function AllOffers({ values, onUpdate }) {
   return (
     <>
+      <OptionsTablePair label="Sponsor" optional>
+        <PubKeyPicker
+          value={values.sponsor}
+          onUpdate={(value) => {
+            onUpdate("sponsor", value);
+          }}
+        />
+      </OptionsTablePair>
+
       <OptionsTablePair label="Seller" optional>
         <PubKeyPicker
           value={values.seller}

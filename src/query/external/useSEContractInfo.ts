@@ -2,6 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { STELLAR_EXPERT_API } from "@/constants/settings";
 import { ContractInfoApiResponse, NetworkType } from "@/types/types";
 
+/**
+ * StellarExpert API to get smart contract info
+ */
 export const useSEContractInfo = ({
   networkId,
   contractId,
